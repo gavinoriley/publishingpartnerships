@@ -562,39 +562,6 @@ align-items: center;
 justify-content: center;
 }
 
-.pitch-preview-window {
-position: absolute;
-bottom: calc(100% + 15px);
-left: 50%;
-transform: translateX(-50%) translateY(12px) scale(0.95);
-width: 300px;
-max-width: 85vw;
-background: #0c0c0e;
-border: 1px solid rgba(180, 180, 190, 0.25);
-border-radius: 10px;
-box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
-overflow: hidden;
-opacity: 0;
-visibility: hidden;
-pointer-events: none;
-transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-visibility 0.4s ease;
-z-index: 100;
-}
-
-.pitch-preview-window img {
-width: 100%;
-height: auto;
-display: block;
-}
-
-.pitch-btn-wrapper:hover .pitch-preview-window {
-opacity: 1;
-visibility: visible;
-transform: translateX(-50%) translateY(0) scale(1);
-}
-
 /* ===== PILL BUTTONS — same aesthetic as the HOME page buttons =====
       lowercase labels, slow 1.35s fade-in on hover (text, border, background),
       plus a soft diffuse glow (::after) that blooms around the pill. */
@@ -1081,9 +1048,6 @@ width: 100%;
 padding: 12px 20px;
 font-size: 13px;
 }
-.pitch-preview-window {
-display: none;
-}
 
 .scroll-down-hint { bottom: 15px; }
 .scroll-down-hint span { font-size: 11px; }
@@ -1227,7 +1191,6 @@ Today, I'm the independent dev behind Hamachi the Psychotic Killer, which I prod
 
 <div class="panel" id="contactContentPanel">
 <h2>contact</h2>
-<p>publishing inquiries / pitch deck requests</p>
 <button class="copy-email-btn" id="copyEmailBtn">copy email</button>
 </div>
 </nav>
@@ -1261,10 +1224,7 @@ the platformer game where you can play as the bad guy
 <div class="gta-action-row">
 <a href="#" class="gta-pill-btn" id="scrollExploreBtn">synopsis</a>
 <div class="pitch-btn-wrapper">
-<div class="pitch-preview-window">
-<img src="https://gavinoriley.github.io/assets/prevpitchpage.png" alt="Pitch Deck Preview">
-</div>
-<a href="#" class="gta-pill-btn pitch-deck-trigger" id="heroPitchBtn">get in touch / request pitch deck</a>
+<a href="#" class="gta-pill-btn pitch-deck-trigger" id="heroPitchBtn">get in touch</a>
 </div>
 <a href="https://www.youtube.com/watch?v=VbFZFto8Naw" target="_blank" rel="noopener noreferrer" class="gta-pill-btn" id="watchTrailerBtn">watch trailer</a>
 </div>
@@ -1323,7 +1283,7 @@ an evil fiend who intends to use him as a vessel to conquer the world through ma
 <div class="pub-section-header">
 <h2 class="pub-section-title">PUBLISHING PARTNERSHIPS</h2>
 <p class="pub-section-intro">
-<em>Hamachi the Psychotic Killer</em> is a completed game, released in february 2026 and available today. im open to exploring publishing partnerships that could help me expand hamachi's reach and further develop the game beyond its current release.
+<em>Hamachi the Psychotic Killer</em> is a completed game, originally released in February 2026 and available today. Development is now expanding toward a Definitive Edition, with additional features and improvements currently being explored. I'm open to publishing partnerships that could help expand Hamachi's reach and support the game's continued development.
 </p>
 </div>
 
@@ -1349,11 +1309,8 @@ an evil fiend who intends to use him as a vessel to conquer the world through ma
 
 <div class="pub-cta-wrapper reveal-on-scroll">
 <div class="pitch-btn-wrapper">
-<div class="pitch-preview-window">
-<img src="https://gavinoriley.github.io/assets/prevpitchpage.png" alt="Pitch Deck Preview">
-</div>
 <a href="#" class="gta-pill-btn pitch-deck-trigger">
-get in touch / request pitch deck
+get in touch
 </a>
 </div>
 </div>
@@ -1776,10 +1733,10 @@ if (copyEmailBtn) {
 copyEmailBtn.addEventListener('click', () => {
 const emailToCopy = "img.oriley@gmail.com";
 navigator.clipboard.writeText(emailToCopy).then(() => {
-copyEmailBtn.textContent = "Email Copied!";
+copyEmailBtn.textContent = "email copied";
 copyEmailBtn.classList.add('copied');
 setTimeout(() => {
-copyEmailBtn.textContent = "Copy Email";
+copyEmailBtn.textContent = "copy email";
 copyEmailBtn.classList.remove('copied');
 }, 2500);
 }).catch(() => {
@@ -1789,10 +1746,10 @@ document.body.appendChild(textArea);
 textArea.select();
 document.execCommand("copy");
 document.body.removeChild(textArea);
-copyEmailBtn.textContent = "Email Copied!";
+copyEmailBtn.textContent = "email copied";
 copyEmailBtn.classList.add('copied');
 setTimeout(() => {
-copyEmailBtn.textContent = "Copy Email";
+copyEmailBtn.textContent = "copy email";
 copyEmailBtn.classList.remove('copied');
 }, 2500);
 });
