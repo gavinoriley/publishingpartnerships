@@ -71,7 +71,7 @@ html.lenis { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* ===== FROSTED TOP NAV BAR ===== */
+
 .top-nav-bar {
 position: fixed;
 top: 0;
@@ -85,7 +85,7 @@ justify-content: space-between;
 padding: 0 22px;
 }
 
-/* Frosted bar background lives on a pseudo-element so only its opacity is animated (no backdrop-filter transition = no flicker) */
+
 .top-nav-bar::before {
 content: '';
 position: absolute;
@@ -101,7 +101,7 @@ will-change: opacity;
 }
 .top-nav-bar.menu-open::before { opacity: 0; }
 
-/* Centered logo in the nav bar */
+
 .nav-center-logo {
 position: absolute;
 top: env(safe-area-inset-top, 0px);
@@ -189,7 +189,7 @@ transition: all 0.3s ease;
 .menu-toggle.open span:nth-child(2) { opacity: 0; }
 .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* SOCIALS */
+
 .hero-socials {
 position: relative;
 top: auto;
@@ -276,7 +276,7 @@ height: 14px;
 fill: currentColor;
 }
 
-/* Nav overlay + panels */
+
 .nav-overlay {
 position: fixed;
 inset: 0;
@@ -323,7 +323,7 @@ font-size: 22px;
 letter-spacing: 1px;
 transition: color 0.2s;
 }
-/* hover underline: thin line draws left-to-right under the text, in the same color as the hovered link */
+
 .nav-overlay .menu-link {
 position: relative;
 align-self: flex-start;
@@ -414,7 +414,7 @@ border-color: #888;
 color: #fff;
 }
 
-/* ===== SCROLL STAGE / HERO ===== */
+
 .gta-scroll-stage {
 position: relative;
 height: 300vh;
@@ -456,7 +456,7 @@ width: 100%;
 padding: 80px 20px 20px 20px;
 }
 
-/* tagline glow: timing matched to the HOME page (slow fade in on button hover, slower fade out) */
+
 .bad-guy-tagline {
 transition: color 1s cubic-bezier(0.4, 0, 0.2, 1),
 text-shadow 1s cubic-bezier(0.4, 0, 0.2, 1),
@@ -562,9 +562,7 @@ align-items: center;
 justify-content: center;
 }
 
-/* ===== PILL BUTTONS — same aesthetic as the HOME page buttons =====
-      lowercase labels, slow 1.35s fade-in on hover (text, border, background),
-      plus a soft diffuse glow (::after) that blooms around the pill. */
+
 .gta-pill-btn {
 position: relative;
 display: inline-flex;
@@ -683,8 +681,7 @@ box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
 margin-bottom: 25px;
 }
 
-/* text format matched to the ABOUT page paragraph style
-      (About uses 22px inside a 0.9 zoom wrapper = 19.8px on screen) */
+
 .reveal-hero-intro p {
 font-size: 19.8px;
 font-weight: normal;
@@ -695,12 +692,12 @@ max-width: 2000px;
 width: 100%;
 }
 
-/* ===== CONTENT SECTIONS ===== */
+
 .extended-content-section {
 position: relative;
 z-index: 30;
 width: 100%;
-max-width: none; /* was 800px, which forced the paragraphs to wrap; About page has no width cap */
+max-width: none; 
 margin: 0 auto;
 padding: 40px 20px 60px 20px;
 text-align: center;
@@ -729,11 +726,7 @@ box-shadow: 0 12px 30px rgba(160, 160, 180, 0.2);
 transform: scale(1.02);
 }
 
-/* photo size matched to the ABOUT page:
-      About shows each photo at most 800px wide inside a 0.9 zoom wrapper (= 720px on screen).
-      Here the same 0.9 zoom is applied to just the photo rows (the text sizes above already
-      account for it), each photo is capped at 800px, and the photos may shrink on narrower
-      windows so a pair never runs off the sides of the screen. */
+
 .extended-content-section .image-container {
 zoom: 0.9;
 max-width: 1620px; /* two 800px photos + the 20px gap */
@@ -743,10 +736,7 @@ max-width: 800px;
 min-width: 0;
 }
 
-/* text format matched to the ABOUT page paragraph style:
-      regular weight, white, 1px black shadow, no letter-spacing, 1.5 line-height,
-      2000px max-width so each line breaks only where the <br> tags say.
-      (About uses 22px inside a 0.9 zoom wrapper = 19.8px on screen) */
+
 .extended-content-section p {
 font-size: 19.8px;
 line-height: 1.5;
@@ -776,7 +766,7 @@ transform: translateY(0) scale(1) translateZ(0);
 filter: blur(0);
 }
 
-/* ===== PUBLISHING SECTION ===== */
+
 .publishing-opportunity-section {
 position: relative;
 z-index: 30;
@@ -907,7 +897,7 @@ box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
 display: block;
 }
 
-/* Modals */
+
 .image-modal {
 position: fixed;
 top: 0;
@@ -993,7 +983,7 @@ font-size: 13px;
 letter-spacing: 0.5px;
 }
 
-/* Always-on floating particles */
+
 #menuBgCanvas {
 position: fixed;
 inset: 0;
@@ -1002,14 +992,14 @@ pointer-events: none;
 opacity: 0.55;
 }
 
-/* ===== MOBILE RESPONSIVE MEDIA QUERIES ===== */
+
 @media (max-width: 1100px) {
 .demons-side-text {
 display: none;
 }
 }
 
-/* About page drops paragraphs to 18px (x0.9 zoom = 16.2px) at 768px and below */
+
 @media (max-width: 768px) {
 .extended-content-section p,
 .reveal-hero-intro p {
@@ -1101,10 +1091,10 @@ padding: max(60px, calc(56px + env(safe-area-inset-top))) max(20px, env(safe-are
 </style>
 </head>
 <body>
-<!-- Always-on particle canvas -->
+
 <canvas id="menuBgCanvas"></canvas>
 
-<!-- FROSTED TOP NAV -->
+
 <div class="top-nav-bar">
 <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggleBtn">
 <span></span>
@@ -1132,7 +1122,7 @@ padding: max(60px, calc(56px + env(safe-area-inset-top))) max(20px, env(safe-are
 </div>
 </div>
 
-<!-- NAV OVERLAY -->
+
 <nav class="nav-overlay" id="mainNavOverlay">
 <div class="nav-links-wrapper" id="menuLinksWrapper">
 <a href="https://hamachithepsychotickiller.com/" class="menu-link">home</a>
@@ -1195,10 +1185,10 @@ Today, I'm the independent dev behind Hamachi the Psychotic Killer, which I prod
 </div>
 </nav>
 
-<!-- SCROLL STAGE -->
+
 <div class="gta-scroll-stage" id="scrollStage">
 <div class="sticky-viewport">
-<!-- Hero content (fades out) -->
+
 <div class="hero-viewport-wrapper" id="heroViewport">
 <main class="gta-landing-hero">
 <p class="bad-guy-tagline" id="badGuyTagline" style="margin-bottom: 18px; font-size: 16px; letter-spacing: 1px;">
@@ -1236,7 +1226,7 @@ the platformer game where you can play as the bad guy
 </div>
 </div>
 
-<!-- Reveal content (fades in independently) -->
+
 <div class="reveal-hero-intro" id="revealHeroIntro">
 <div class="logo-wrapper">
 <a href="https://hamachithepsychotickiller.com/">
@@ -1324,7 +1314,7 @@ get in touch
 <img src="" alt="">
 </div>
 
-<!-- Trailer Modal -->
+
 <div class="trailer-modal" id="trailerModal">
 <button class="trailer-close-btn" id="closeTrailerBtn">×</button>
 <div class="trailer-video-container">
@@ -1365,7 +1355,7 @@ const stageHeight = scrollStage.offsetHeight - window.innerHeight;
 const scrolled = -stageRect.top;
 const p = Math.max(0, Math.min(1, scrolled / Math.max(1, stageHeight)));
 
-// Phase 1: fade out the hero content
+
 if (p <= 0.42) {
 const phase1Progress = p / 0.42;
 const opacity = (1 - phase1Progress).toFixed(3);
@@ -1379,7 +1369,7 @@ heroViewport.style.transform = 'scale(0.92)';
 heroViewport.style.pointerEvents = 'none';
 }
 
-// Phase 2: independently fade in the reveal content
+
 if (p >= 0.42) {
 const phase2Progress = Math.min(1, (p - 0.42) / 0.43);
 const opacity = phase2Progress.toFixed(3);
@@ -1575,7 +1565,7 @@ if (trailerModal && trailerModal.classList.contains('open')) closeTrailerModal()
 }
 });
 
-// Always-on floating particles
+
 const canvas = document.getElementById('menuBgCanvas');
 const ctx = canvas.getContext('2d');
 let animFrameId = null;
@@ -1625,7 +1615,7 @@ color: 'rgba(220, 220, 230, 0.22)'
 if (!animFrameId) renderMenuBackground();
 }
 
-// Start particles immediately on load
+
 startParticles();
 
 // Menu controls
